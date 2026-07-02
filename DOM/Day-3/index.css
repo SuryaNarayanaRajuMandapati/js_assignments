@@ -1,0 +1,28 @@
+.container{
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.header{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.card{
+    width: 20%;
+    border: 1px solid black;
+    border-radius: 1rem;
+    padding: 1rem;
+    box-shadow: 0px 0px 10px 0px black;
+}
+.img-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 3rem;
+    margin-bottom: 5rem;
+}
+.card-img{
+    width: 40%;
+}

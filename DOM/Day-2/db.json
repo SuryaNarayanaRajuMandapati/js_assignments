@@ -1,0 +1,68 @@
+{
+    "vehicles": [
+        {
+            "id": 1,
+            "name": "Royal Enfield",
+            "price": "₹1,90,000",
+            "model": "Classic 350",
+            "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSh_hs6P6n-WUDSIq__fDTXRzZw7yVaOd5qBbmKZYqUSPE1_f2l2B4vzaQ&s=10",
+            "description": "The Royal Enfield Classic 350 is a retro-styled motorcycle that combines classic design with modern engineering. It features a single-cylinder engine, comfortable seating, and a timeless aesthetic that appeals to motorcycle enthusiasts."
+        },
+        {
+            "id": 2,
+            "name": "KTM",
+            "price": "₹2,50,000",
+            "model": "Duke 390",
+            "image": "https://images.unsplash.com/photo-1591378603223-e15b45a81640?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZHVrZSUyMDM5MHxlbnwwfHwwfHx8MA%3D%3D",
+            "description": "The KTM Duke 390 is a high-performance naked bike designed for agility and speed. It features a powerful single-cylinder engine, advanced suspension, and a lightweight frame, making it ideal for both city commuting and spirited rides on twisty roads."
+        },
+        {
+            "id": 3,
+            "name": "Honda",
+            "price": "₹1,50,000",
+            "model": "CBR 250R",
+            "image": "https://i.pinimg.com/736x/b0/e3/07/b0e3078d06971d17d2204fd141c01d73.jpg",
+            "description": "The Honda CBR 250R is a sportbike that offers a balance of performance and comfort. It features a parallel-twin engine, aerodynamic styling, and advanced braking systems, making it suitable for both new riders and experienced enthusiasts looking for a reliable sportbike."
+        },
+        {
+            "id": 4,
+            "name": "Yamaha",
+            "price": "₹1,80,000",
+            "model": "R15 V3",
+            "image": "https://images.unsplash.com/photo-1664643890508-05223aa7f580?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8cjE1fGVufDB8fDB8fHww",
+            "description": "The Yamaha R15 V3 is a sportbike that combines aggressive styling with advanced technology. It features a liquid-cooled engine, aerodynamic bodywork, and a lightweight chassis, making it a popular choice among riders seeking performance and style in the 150cc segment."
+        },
+        {
+            "id": 5,
+            "name": "Bajaj",
+            "price": "₹1,20,000",
+            "model": "Pulsar NS200",
+            "image": "https://c4.wallpaperflare.com/wallpaper/860/390/364/pulsar-200ns-red-and-black-motorcycle-wallpaper-preview.jpg",
+            "description": "The Bajaj Pulsar NS200 is a sporty motorcycle that offers a blend of performance and style. It features a liquid-cooled engine, aggressive design, and advanced features like a digital instrument cluster, making it a popular choice for riders looking for an affordable yet thrilling ride."
+        },
+        {
+            "id": 6,
+            "name": "Suzuki",
+            "price": "₹1,40,000",
+            "model": "Gixxer SF",
+            "image": "https://5.imimg.com/data5/SELLER/Default/2025/8/533549990/YD/KZ/XL/3027728/suzuki-gixxar-sf-250-motorcycle.png",
+            "description": "The Suzuki Gixxer SF is a fully-faired sportbike that offers a combination of performance and style. It features a fuel-injected engine, aerodynamic design, and advanced features like LED lighting and a digital instrument cluster, making it a great choice for riders seeking a sporty and efficient motorcycle."
+        },
+        {
+            "id": 7,
+            "name": "TVS",
+            "price": "₹1,10,000",
+            "model": "Apache RTR 160",
+            "image": "https://wallpaperaccess.com/full/7416472.jpg",
+            "description": "The TVS Apache RTR 160 is a performance-oriented motorcycle that offers a thrilling riding experience. It features a powerful engine, sporty design, and advanced features like a digital instrument cluster and LED lighting, making it a popular choice among young riders looking for excitement on the road."
+        },
+        {
+            "id": 8,
+            "name": "Hero",
+            "price": "₹1,00,000",
+            "model": "Xtreme 160R",
+            "image": "https://imgd.aeplcdn.com/642x336/n/cw/ec/153435/hero-xtreme-160r-4v-right-front-three-quarter1.jpeg?isig=0&wm=3&q=80",
+            "description": "The Hero Xtreme 160R is a stylish and performance-oriented motorcycle that offers a great balance of power and efficiency. It features a fuel-injected engine, aggressive styling, and advanced features like LED lighting and a digital instrument cluster, making it an ideal choice for riders seeking a sporty and reliable ride."
+        }
+    ]
+}

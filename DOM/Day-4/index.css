@@ -1,0 +1,17 @@
+.container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.img{
+    width: 100px;
+    height: 100px;
+}
+#table tbody tr td{
+    width: 400px;
+    height: 200px;
+    text-align: center;
+}
+#table{
+    border: 2px solid black;
+}

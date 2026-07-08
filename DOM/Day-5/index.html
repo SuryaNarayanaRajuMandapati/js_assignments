@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="WeatherVerse — Live weather dashboard. Search by city, click the map, or use your GPS location for instant weather and 5-day forecasts.">
+    <title>WeatherVerse — Live Weather Dashboard</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="./index.css">
+</head>
+
+<body>
+
+    <!-- ── Weather Background Animation Layer ──────────────────────── -->
+    <div id="weather-bg" class="weather-bg" aria-hidden="true"></div>
+
+    <div class="app-wrapper">
+
+        <!-- ── Header ──────────────────────────────────────────────── -->
+        <header class="app-header">
+            <div class="header-brand">
+                <span class="brand-icon" aria-hidden="true">🌤️</span>
+                <h1 class="brand-name">WeatherVerse</h1>
+            </div>
+            <!-- <p class="brand-tagline">Your premium weather companion</p> -->
+        </header>
+
+        <!-- ── Search Section ──────────────────────────────────────── -->
+        <section class="search-section glass-card" aria-label="Weather search">
+            <div class="search-bar">
+                <div class="search-input-wrapper">
+                    <!-- <span class="search-icon" aria-hidden="true">🔍</span> -->
+                    <input type="text" id="city-input" class="search-input"
+                        placeholder="Search for a city… e.g. London, Tokyo, Mumbai" autocomplete="off"
+                        aria-label="City name" onkeydown="handleSearchKeydown(event)">
+                </div>
+                <button class="btn-search" id="search-btn" onclick="searchByCity()">
+                    <span>🔍</span>
+                    <!-- <span class="btn-arrow" aria-hidden="true">→</span> -->
+                </button>
+                <button class="btn-location" id="location-btn" onclick="useCurrentLocation()">
+                    <span aria-hidden="true">🌍</span>
+                    <span>My Location</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ── Dashboard: Map + Weather ────────────────────────────── -->
+        <div class="dashboard-row">
+
+            <!-- Map Panel (left, larger) -->
+            <div class="map-panel glass-card">
+                <div class="panel-header">
+                    <span class="panel-label">🗺️ Interactive Map</span>
+                    <span class="panel-hint">Click anywhere on the map to get weather</span>
+                </div>
+                <div id="map-container" aria-label="Interactive weather map"></div>
+            </div>
+
+            <!-- Weather Panel (right) -->
+            <div class="weather-panel glass-card">
+                <div class="panel-header">
+                    <span class="panel-label">🌡️ Current Weather</span>
+                </div>
+                <div id="weather-display" aria-live="polite" aria-atomic="true">
+                    <div class="empty-state">
+                        <div class="empty-icon">🌍</div>
+                        <p class="empty-title">No location selected</p>
+                        <p class="empty-hint">Search a city above or click on the map to get live weather</p>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /.dashboard-row -->
+
+        <!-- ── Forecast Section ─────────────────────────────────────── -->
+        <section class="forecast-section glass-card" aria-label="5-day weather forecast">
+            <div id="forecast-display" aria-live="polite" aria-atomic="true">
+                <div class="empty-state empty-state--row">
+                    <span class="empty-icon">📅</span>
+                    <p>5-day forecast will appear here once you select a location</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Footer ────────────────────────────────────────────────
+        <footer class="app-footer">
+            <p>
+                Powered by
+                <a href="https://openweathermap.org" target="_blank" rel="noopener noreferrer">OpenWeather API</a>
+                &amp;
+                <a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a>
+            </p>
+        </footer> -->
+
+    </div><!-- /.app-wrapper -->
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- App Logic -->
+    <script src="./index.js"></script>
+</body>
+
+</html>

@@ -4,28 +4,18 @@
 // ============================================================
 
 // ─── API Configuration ───────────────────────────────────────────
-const API_KEY  = 'ebf7048e3cmsha5c5705b15a826dp131942jsn2efbbeaf4e2d';
-const API_HOST = 'open-weather13.p.rapidapi.com';
-const BASE_URL = `https://${API_HOST}`;
-
-// Shared options — only the URL changes per feature
-const FETCH_OPTIONS = {
-    method: 'GET',
-    headers: {
-        'x-rapidapi-key': API_KEY,
-        'x-rapidapi-host': API_HOST
-    }
-};
+const API_KEY = '6d4ab31f04c11ce35865e4e91fd9bdbe';
+const BASE_URL = 'https://api.openweathermap.org/data/2.5';
 
 // ─── Map State ───────────────────────────────────────────────────
-let leafletMap    = null;
+let leafletMap = null;
 let leafletMarker = null;
 
 // ─────────────────────────────────────────────────────────────────
 // CORE: Generic fetch helper — only URL is dynamic
 // ─────────────────────────────────────────────────────────────────
 async function fetchData(url) {
-    const response = await fetch(url, FETCH_OPTIONS);
+    const response = await fetch(url);
     if (!response.ok) {
         const errText = await response.text().catch(() => 'Unknown error');
         throw new Error(`API ${response.status}: ${errText}`);
@@ -34,9 +24,9 @@ async function fetchData(url) {
 }
 
 // ─── URL Builders ────────────────────────────────────────────────
-const buildCityUrl     = (city)      => `${BASE_URL}/city?city=${encodeURIComponent(city)}&lang=EN`;
-const buildCoordsUrl   = (lat, lon)  => `${BASE_URL}/latlon?latitude=${lat}&longitude=${lon}&lang=EN`;
-const buildForecastUrl = (lat, lon)  => `${BASE_URL}/fivedaysforcast?latitude=${lat}&longitude=${lon}&lang=EN`;
+const buildCityUrl = (city) => `${BASE_URL}/weather?q=${encodeURIComponent(city)}&appid=${API_KEY}&units=metric`;
+const buildCoordsUrl = (lat, lon) => `${BASE_URL}/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`;
+const buildForecastUrl = (lat, lon) => `${BASE_URL}/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`;
 
 // ─────────────────────────────────────────────────────────────────
 // CENTRAL ORCHESTRATOR
@@ -184,16 +174,16 @@ function flyMapTo(lat, lon, label = '') {
 // RENDERER: Weather Panel (right column)
 // ─────────────────────────────────────────────────────────────────
 function renderWeatherPanel(data) {
-    const weather    = data.weather[0];
-    const main       = data.main;
-    const wind       = data.wind;
-    const cityName   = data.name || '';
-    const country    = data.sys?.country || '';
-    const iconUrl    = `https://openweathermap.org/img/wn/${weather.icon}@2x.png`;
-    const temp       = Math.round(main.temp);
-    const feelsLike  = Math.round(main.feels_like);
-    const visKm      = data.visibility ? (data.visibility / 1000).toFixed(1) + ' km' : 'N/A';
-    const windDir    = data.wind?.deg != null ? degToCompass(data.wind.deg) : '';
+    const weather = data.weather[0];
+    const main = data.main;
+    const wind = data.wind;
+    const cityName = data.name || '';
+    const country = data.sys?.country || '';
+    const iconUrl = `https://openweathermap.org/img/wn/${weather.icon}@2x.png`;
+    const temp = Math.round(main.temp);
+    const feelsLike = Math.round(main.feels_like);
+    const visKm = data.visibility ? (data.visibility / 1000).toFixed(1) + ' km' : 'N/A';
+    const windDir = data.wind?.deg != null ? degToCompass(data.wind.deg) : '';
 
     // Trigger weather background animation
     setWeatherBackground(weather.id, wind?.speed ?? 5);
@@ -264,12 +254,12 @@ function renderForecastRow(data, cityName, country) {
     const days = Object.values(dailyMap).slice(0, 5);
 
     const cards = days.map(item => {
-        const date    = new Date(item.dt * 1000);
+        const date = new Date(item.dt * 1000);
         const dayName = date.toLocaleDateString('en-US', { weekday: 'short' });
         const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
         const weather = item.weather[0];
         const iconUrl = `https://openweathermap.org/img/wn/${weather.icon}@2x.png`;
-        const emoji   = getWeatherEmoji(weather.id);
+        const emoji = getWeatherEmoji(weather.id);
         const tempMax = Math.round(item.main.temp_max);
         const tempMin = Math.round(item.main.temp_min);
 
@@ -354,8 +344,8 @@ function getWeatherEmoji(id) {
     if (id >= 500 && id < 600) return '🌧️';
     if (id >= 600 && id < 700) return '❄️';
     if (id >= 700 && id < 800) return '🌫️';
-    if (id === 800)             return '☀️';
-    if (id  > 800)              return '⛅';
+    if (id === 800) return '☀️';
+    if (id > 800) return '⛅';
     return '🌡️';
 }
 
@@ -387,7 +377,7 @@ function setWeatherBackground(conditionId, windSpeedMs = 5) {
 
         // Remove previous weather body class
         const wClasses = ['weather-clear', 'weather-rain', 'weather-drizzle',
-                          'weather-thunder', 'weather-snow', 'weather-fog', 'weather-clouds'];
+            'weather-thunder', 'weather-snow', 'weather-fog', 'weather-clouds'];
         document.body.classList.remove(...wClasses);
 
         if (conditionId >= 200 && conditionId < 300) {
@@ -431,8 +421,8 @@ function setWeatherBackground(conditionId, windSpeedMs = 5) {
             document.body.classList.add('weather-clouds');
             // Explicit count per sub-condition: 801=few, 802=scattered, 803=broken, 804=overcast
             const count = conditionId === 801 ? 3
-                        : conditionId === 802 ? 5
-                        : conditionId === 803 ? 7   // broken clouds — many large clouds
+                : conditionId === 802 ? 5
+                    : conditionId === 803 ? 7   // broken clouds — many large clouds
                         : 9;                        // 804 overcast
             spawnClouds(bg, windSpeedMs, count);
         }
@@ -446,8 +436,8 @@ function rand(min, max) { return Math.random() * (max - min) + min; }
 
 // Cloud animation duration based on real wind speed
 function cloudDuration(windSpeedMs) {
-    if (windSpeedMs < 2)  return 65;
-    if (windSpeedMs < 5)  return 42;
+    if (windSpeedMs < 2) return 65;
+    if (windSpeedMs < 5) return 42;
     if (windSpeedMs < 10) return 24;
     if (windSpeedMs < 18) return 13;
     return 7;
@@ -455,13 +445,13 @@ function cloudDuration(windSpeedMs) {
 
 // ─── Rain ────────────────────────────────────────────────────────
 function spawnRainDrops(container, count, windSpeedMs) {
-    const angle      = Math.min(windSpeedMs * 2.8, 28);  // tilt up to 28°
-    const baseDur    = Math.max(0.35, 1.1 - windSpeedMs * 0.035);
+    const angle = Math.min(windSpeedMs * 2.8, 28);  // tilt up to 28°
+    const baseDur = Math.max(0.35, 1.1 - windSpeedMs * 0.035);
 
     for (let i = 0; i < count; i++) {
         const el = document.createElement('div');
         el.className = 'wx-rain';
-        const h   = rand(14, 34);
+        const h = rand(14, 34);
         const dur = rand(baseDur, baseDur + 0.55);
         el.style.cssText = `
             left:${rand(-2, 103)}%;
@@ -499,11 +489,11 @@ function spawnClouds(container, windSpeedMs, count, dark = false) {
     const dur = cloudDuration(windSpeedMs);
 
     for (let i = 0; i < count; i++) {
-        const w   = rand(260, 520);
-        const h   = w * 0.46;
+        const w = rand(260, 520);
+        const h = w * 0.46;
         // Unique IDs so multiple clouds don't share the same SVG defs
         const uid = 'wxc' + Math.random().toString(36).slice(2, 9);
-        const op  = dark ? rand(0.58, 0.84) : rand(0.42, 0.72);
+        const op = dark ? rand(0.58, 0.84) : rand(0.42, 0.72);
         const top = rand(2, 44);
 
         const animDur = (dur + rand(-5, 5)).toFixed(1);
@@ -518,13 +508,13 @@ function spawnClouds(container, windSpeedMs, count, dark = false) {
         // Ellipse layout (viewBox 0 0 400 155)
         //  [cx,  cy,   rx,  ry]  — forms bottom base + puffy bumps
         const ellipses = [
-            [200 + j(), 128,         182 + j(), 30 + j()],   // wide flat base
-            [108 + j(), 102 + j(),   88 + j(),  52 + j()],   // left lower bump
-            [200 + j(),  80 + j(),  108 + j(),  65 + j()],   // tall centre dome
-            [295 + j(), 105 + j(),   88 + j(),  48 + j()],   // right lower bump
-            [148 + j(),  63 + j(),   68 + j(),  50 + j()],   // upper-left lobe
-            [250 + j(),  66 + j(),   62 + j(),  46 + j()],   // upper-right lobe
-            [200 + j(),  50 + j(),   46 + j(),  36 + j()],   // top peak
+            [200 + j(), 128, 182 + j(), 30 + j()],   // wide flat base
+            [108 + j(), 102 + j(), 88 + j(), 52 + j()],   // left lower bump
+            [200 + j(), 80 + j(), 108 + j(), 65 + j()],   // tall centre dome
+            [295 + j(), 105 + j(), 88 + j(), 48 + j()],   // right lower bump
+            [148 + j(), 63 + j(), 68 + j(), 50 + j()],   // upper-left lobe
+            [250 + j(), 66 + j(), 62 + j(), 46 + j()],   // upper-right lobe
+            [200 + j(), 50 + j(), 46 + j(), 36 + j()],   // top peak
         ];
 
         const ellipseMarkup = ellipses
